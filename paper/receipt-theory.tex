@@ -1,0 +1,1175 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{axiom}[theorem]{Axiom}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{boundary}[theorem]{Validity Boundary}
+
+\newcommand{\Cmax}{\mathcal{C}_{\max}}
+\newcommand{\Obs}{\mathrm{Obs}}
+\newcommand{\Agg}{\mathrm{Agg}}
+\newcommand{\Glue}{\mathrm{Glue}}
+\newcommand{\eqT}{\equiv_T}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+
+\title{Receipt Theory: Erasure, Composition, and Provenance\\
+in Finite Answerability}
+\author{Seth Douglas\\
+\small ORCID: 0009-0007-4708-3252 \quad
+\href{mailto:apsiape@gmail.com}{apsiape@gmail.com}}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a task-relative theory of finite representation built
+on three operational laws. \emph{Erasure}: two states may be
+identified exactly when no declared lawful future can make their
+difference consequential. \emph{Composition}: local realizations
+compose globally only together with every shared resource
+constraint and every compatibility witness required by the
+declared composition law. \emph{Provenance}: while a distinction
+remains consequential, the task must continue to factor through
+every causal cut --- the distinction may change carrier, but it
+may not silently disappear. From a four-axiom core (fixed ambient
+consequential equivalence; explicit lawful transformations;
+resource grading; constraint-aware gluing) we derive the minimal
+consequential state, canonical residue fibers, and a fixed-domain
+closure classification; with declared causal-cut and depth
+structure, receipt locality and a horizon-state
+theorem making ``compositional openness'' precise follow. Under
+explicit extra hypotheses the core supports a budget-complete
+Bellman recursion, canonical-clutter optimization, a normalized
+witness--cost duality, a multiscale leverage law, and an optional
+higher (homotopical) receipt extension with a scoped
+renormalization fixed-point theorem. The theory's gluing law is
+not an assumption: for one-use (consumptive) resources the exact
+amalgamation is the inclusion--exclusion ledger
+$\Agg = \nu_1+\nu_2-\nu_S$ over the actual overlap --- an
+identity (proved, and corroborated against brute-force ground
+truth on $1{,}200$ sampled instances), associative under
+full-ledger iteration, cap-independent, with cap violations
+always witnessed pairwise, and with a charted validity boundary
+(three failure classes and one robustness) marking where it fails.
+Every load-bearing claim in this paper has passed
+two rounds of adversarial verification (refutation-first referees,
+with machine checks wherever a claim is computable), after the
+repairs those
+rounds forced --- seven structural kills and a set of
+hypothesis/scope amendments --- all reported as part of the
+theory's provenance rather than hidden; the one obligation still
+open (the general catalytic-restoration claim of the complexness
+atlas, \S\ref{sec:atlas-cx}) is flagged where it appears. A model atlas (event
+floor, complexness networks, diachronic identity, law selection,
+higher gauge; Yang--Mills as an open interface) tests the core;
+the models do not define it.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+This paper asks when a finite representation may lawfully close
+over a system whose future continuations can regenerate
+distinctions that were locally erased. The question sounds like
+epistemology; the theory that survives hostile verification is
+operational. It is built not around the vague claim that
+``finite things are incomplete'' but around three laws:
+
+\begin{itemize}
+\item \textbf{Erasure.} Two states may be identified exactly when
+no declared lawful future can make their difference
+consequential.
+\item \textbf{Composition.} Local realizations compose globally
+only together with every shared resource constraint and every
+compatibility witness required by the declared composition law.
+\item \textbf{Provenance.} While a distinction remains
+consequential, the task must continue to factor through every
+causal cut; the distinction may change carrier, but it may not
+silently disappear.
+\end{itemize}
+
+From these follow the minimal consequential state, canonical
+residue fibers, and the fixed-domain closure classification;
+with declared cut and depth structure, causal
+receipt locality and horizon-state/open-growth results
+(\S\ref{sec:consequences}); and --- after explicit extra
+hypotheses --- resource-constrained Bellman recursion,
+canonical-clutter optimization, witness--cost duality, multiscale
+leverage, and higher obstruction/Postnikov flow
+(\S\S\ref{sec:higher}--\ref{sec:quant}).
+
+\paragraph{Scope.} This is a research framework and internal
+theorem architecture, not a claim that the surrounding
+mathematical ingredients --- descent, obstruction theory,
+Postnikov towers \cite{hatcher}, Myhill--Nerode quotients
+\cite{myhill,nerode1958}, network coding \cite{ahlswede},
+cohomology, convex duality \cite{rockafellar} ---
+are themselves new. The contribution under study is the specific
+synthesis around consequential erasure, constraint-aware
+composition, receipt provenance, and future-complete closure. The
+framework's founding model system is the finite-contact / one-use
+event-floor program (public record:
+doi:10.5281/zenodo.21253591), whose closure question this theory
+absorbs and generalizes; the floor persists here as the flagship
+model of \S\ref{sec:atlas-fl}, with the complexness-networks
+papers \cite{alpha1,alpha2} as the worked quantum model system.
+
+\paragraph{Method, stated up front.} The architecture of this
+paper was substantially \emph{changed} by adversarial
+verification: multiple refutation-first referees, machine-checked
+computational laboratories, and brute-force ground truth on
+randomly generated small instances (per-instance ground truth is
+exact; the instance sets are sampled, not enumerated). Seven
+structural formulations were killed and replaced;
+a second verification round then repaired hypotheses and scope in
+the survivors. We report this provenance in \S\ref{sec:provenance}
+and the full list of permanently retired formulations in
+Appendix~\ref{app:retired}, because a theory whose corrections are
+hidden cannot be audited. The verification laboratories
+(gluing/Bellman ground-truth comparisons; referee counterexample
+scripts) accompany the paper's repository.
+
+\subsection{Research doctrine}\label{sec:doctrine}
+
+The central object is not information in the Shannon sense; it is
+\emph{future-consequential distinguishability}. Two presentations
+are equivalent when every declared lawful future produces the same
+task consequence. A \emph{receipt} is any lawful carrier of an
+unresolved consequential distinction --- state, transcript,
+pre-shared reference, or settlement record --- and its content is
+measured by the canonical residue fiber of \S\ref{sec:consequences}
+(C2): every use of ``receipt'' in this paper reduces to a residue
+fiber together with a declared carrier. A \emph{settlement} is a
+lawful protocol outcome after which a specified residue is
+trivial (a single class).
+The theory is task-relative,
+access-explicit, and adversarial: an erased distinction is
+justified only if no legal continuation can expose it. The
+relativity is permanent and declared: everything is relative to
+the task $T$ and the ambient class $\Cmax$, which are model
+inputs; what Axiom A1 removes is not this relativity but the
+\emph{comparison}-relative circularity of letting the equivalence
+shift while doctrines are being compared.
+
+The following disciplines are load-bearing throughout; each was
+forced by a concrete failure.
+\begin{enumerate}
+\item Mathematical existence, operational accessibility,
+information cost, physical resource cost, carrier support, and
+causal dissemination are distinct axes and must never be
+substituted for one another.
+\item A task quotient and a domain restriction are different
+operations: domain restriction changes assumptions; task quotient
+changes what consequences count.
+\item Postselection is not a total transition. Capability
+monotonicity applies to the full instrument plus success/failure
+flag unless the conditioning resource is explicitly accounted.
+\item Higher homotopy is optional structure. A set quotient does
+not acquire $\pi_1$, $\pi_2$, or Postnikov invariants by
+declaration.
+\item ``Primitive'' means irreducible under the declared
+task-preserving reduction doctrine --- not merely high arity,
+nonzero cohomology, or regeneration after erasure.
+\end{enumerate}
+
+\subsection{Standing notation}
+
+$X$ is the admissible world/history/presentation space of the
+model under discussion; $T$ the declared consequential task;
+$\Cmax$ the fixed ambient maximal class of lawful future contexts;
+$\Obs_T(C,x)$ the task consequence produced by context
+$C\in\Cmax$ on $x$;
+$x\eqT y$ future-consequential equivalence under $\Cmax$;
+$G_T\subseteq X$ the settled (task-complete) states;
+$q:X\to S$ a proposed finite or coarse state; $P$ an ordered
+commutative resource monoid (ledger) when resources are present;
+$\beta$ a control doctrine (a subset of the ambient lawful
+operation class); $Q_T$ the minimal future-complete consequential
+quotient; $R_T(s)$ the canonical unresolved receipt fiber over a
+proposed state value $s$; $Q_n$ the minimal state complete through
+continuation horizon $n$; and $G(n)=\log_2|Q_n|$ in a finite
+discrete model. We keep the source corpus's symbols; where a
+letter is overloaded ($T$ as the task and as the settlement cost
+$T(V)$ of \S\ref{sec:qlev}; $G_T$, $G(n)$, and the gluing functor
+$G_b$; $C$ as a context, a clutter member, and the interface
+constant; $q$ as the state map and the decay exponent; $S$ as
+state values, the overlap, and a support; $B$ as cap vector and
+regional budget; ``exact'' for states and for amalgamations), the
+section-local definitions disambiguate.
+
+\section{The consequential closure core}\label{sec:core}
+
+\begin{axiom}[A1: Fixed ambient consequential equivalence]
+\label{ax:a1}
+\[
+x \eqT y
+\quad\text{iff}\quad
+\Obs_T(C,x)=\Obs_T(C,y)\ \text{for every}\ C\in\Cmax .
+\]
+The ambient context class is fixed \emph{before} comparing control
+doctrines. A richer control doctrine changes which transformations
+can be performed; it does not retroactively redefine what it means
+for two states to be consequentially equal.
+\end{axiom}
+
+This repair is essential for nonvacuous persistence and
+no-resurrection statements: with doctrine-relative equivalence,
+``the distinction cannot come back'' is circular
+(\S\ref{sec:provenance}, kill 3).
+
+\begin{axiom}[A2: Explicit lawful transformations]\label{ax:a2}
+The model declares its lawful operations. Control enlargement,
+task weakening, domain restriction, conditioning, coarsening, and
+physical transport are all explicit, and a conclusion that depends
+on one of them must name it. A hidden selector is never allowed to
+masquerade as evidence or settlement.
+\end{axiom}
+
+\begin{axiom}[A3: Resource grading]\label{ax:a3}
+When composition consumes or requires shared resources, each local
+realization carries a ledger value $\nu(p)$ in an ordered
+commutative resource monoid $P$. Affine one-use resources are
+represented naturally by one coordinate per consumable mark with a
+global
+cap of one in each coordinate:
+$P=\N^M$, $B=(1,\dots,1)$. The ledger may be richer than a scalar:
+catalysts, returned stock, side information, and carrier-specific
+constraints may require input/output stock or other structured
+accounting.
+\end{axiom}
+
+\begin{boundary}[Producing events]\label{bd:producing}
+A static net-usage ledger is sufficient only when the resource
+discipline is captured by the declared ledger state. If events can
+produce, return, or catalytically recycle resources in ways whose
+feasibility depends on \emph{sequencing}, the ordered commutative
+monoid alone is not a complete compositional state: one must
+enrich the realization with stock-flow/schedule structure and glue
+schedules rather than net ledgers. The floor laboratory
+(\S\ref{sec:atlas-fl}) verifies that net-ledger gluing can fail
+both
+necessity and sufficiency in this regime --- in $10.0\%$ of tested
+true settlements ($762/7617$, occurring in $81/400$ instances) the
+restriction to a region
+is not even a local
+settlement, so the failure is upstream of any amalgamation rule.
+\end{boundary}
+
+\begin{axiom}[A4: Constraint-aware gluing]\label{ax:a4}
+Global composition is not assumed to be an ordinary fiber product.
+Local boundary compatibility and resource feasibility are enforced
+simultaneously:
+\[
+\Glue_B(R_1,R_2)
+=\{(x_1,x_2,\varphi):\ \text{restrictions match and }
+\Agg(\nu_1,\nu_2,\nu_\varphi)\le B_R\},
+\]
+where $\nu_\varphi$ is the usage recorded on the shared interface
+$\varphi$, $B_R$ the declared regional budget, and
+the resource amalgamation $\Agg$ is a model-supplied
+operation over a common global ledger --- \emph{not} blind
+addition when regional ledgers overlap. Ordinary descent is the
+special case in which the relevant constraints localize.
+\end{axiom}
+
+For the consumptive floor the amalgamation is not a modeling
+choice; it is determined, and --- unlike its discovery, which was
+empirical --- its exactness is an identity:
+
+\begin{theorem}[The floor amalgamation law]\label{thm:agg}
+For consumptive ledgers kept over the \emph{global} mark set, with
+the overlap taken to be the actual event intersection
+$E_S=E_1\cap E_2$, the exact amalgamation is inclusion--exclusion:
+\[
+\Agg(\nu_1,\nu_2;S)=\nu_1+\nu_2-\nu_S,
+\qquad \nu_S \text{ computed on } E_S .
+\]
+\textnormal{(i)} \emph{Exactness is an identity}: for every
+fired-event set, every cap vector $B\in\N^M$ (including non-affine
+multiplicity caps), and every ledger coordinate,
+$\nu_1+\nu_2-\nu_S$ equals the union ledger $\nu(E_1\cup E_2)$ ---
+so long as the ledger describes consumption rather than sequencing
+of produced stock. \textnormal{(ii)} \emph{Associativity}:
+iterated binary gluing computes $\nu(E_1\cup\dots\cup E_k)$
+exactly, provided each intermediate object retains its full ledger
+over the global mark set. \textnormal{(iii)} \emph{Cap violations
+are witnessed pairwise}: for affine one-use caps, any violation
+consists of two events consuming one mark, and those two events
+lie within a single region or a single pair of regions; hence
+pairwise feasibility checks with full ledgers already decide
+global \emph{cap} feasibility (goal predicates are a separate
+matter: Boundary~\ref{bd:four}(2)). No claim is made that the degree-$\ge3$ terms
+of the M\"obius/nerve \emph{value} formula \cite{rota} vanish ---
+an event shared by three regions contributes a genuine triple
+term; iterated binary $\Agg$ reinstates it, a truncated sum drops
+it.
+\end{theorem}
+
+\begin{proof}
+(i) Ledgers are additive over fired events, and each fired
+$e\in E_1\cup E_2$ is counted
+$[e\in E_1]+[e\in E_2]-[e\in E_1\cap E_2]=1$ times. (ii)
+Induction: with the intermediate ledger $\nu(E_1\cup E_2)$ kept in
+full, $\Agg$ against $\nu_3$ over the overlap
+$(E_1\cup E_2)\cap E_3$ gives $\nu(E_1\cup E_2\cup E_3)$ by (i).
+(iii) A violation of a one-per-mark cap is a pair of distinct
+fired events consuming the same mark; each lies in some region, so
+the pair lies in at most two.
+\end{proof}
+
+\begin{remark}[Laboratory corroboration]\label{rem:lab}
+The identity was found, and is corroborated, in the floor
+laboratory: $\Agg$ reproduced brute-force ground truth on
+$800/800$ randomly generated two-region instances (two independent
+batches of $400$) and $400/400$ three-region instances (line and
+forced-triple-overlap topologies), with both association orders
+agreeing on all $400$ and pairwise-with-full-ledger gluing
+matching truth throughout.
+\end{remark}
+
+\begin{remark}[The partitional convention is the fiber product]
+\label{rem:partitional}
+A partitional ledger that assigns shared marks away from the
+overlap is not an alternative repair: it reproduces the ordinary
+fiber-product convention, because a partitional ledger vanishes
+exactly where the only nonlocal collision type lives (two interior
+events in
+different summands of the partition), making its inequality
+vacuous --- verified pointwise-equal to the fiber product on
+$300/300$ laboratory instances (the partitional-comparison batch,
+distinct from the Bellman batch of \S\ref{sec:qcost}). The ordinary fiber product fails $25.5\%$ of tested
+instances ($102/400$ in the first two-region batch), always by
+\emph{overcounting} (truth $\subseteq$ fiber
+product in $400/400$): it is a relaxation, usable as an upper
+bound, never as an answer.
+\end{remark}
+
+\begin{boundary}[Where the gluing law holds]
+\label{bd:four}
+Four boundaries are frozen --- three failure classes and one
+robustness. (1) \emph{Under-declared overlap}: if
+$\nu_S$ is computed on a proper subset of $E_1\cap E_2$, gluing
+fails by \emph{misses} (legal settlements rejected), and
+injectivity of the union map can be destroyed. (2)
+\emph{Non-local goals}: a goal clause straddling both interiors is
+predicate non-locality; no choice of $\Agg$ can repair it
+(A4 repairs resource non-locality only). (3) \emph{Non-affine
+caps} (the robustness): the same $\Agg$ remains exact, by
+Theorem~\ref{thm:agg}(i). (4)
+\emph{Producing/returning events}: invalidate the static-ledger
+presheaf itself (Boundary~\ref{bd:producing}). Iterated gluing is
+exact only when each intermediate object retains its full ledger
+over the global mark set; ledgers truncated to declared adjacency
+fail exactly and only when non-adjacent regions share marks.
+\end{boundary}
+
+\section{Universal consequences}\label{sec:consequences}
+
+\begin{definition}[Exact state]
+$q:X\to S$ is \emph{exact} when every future consequence factors
+through it: for each $C\in\Cmax$ there is $h_C$ with
+$\Obs_T(C,\cdot)=h_C\circ q$.
+\end{definition}
+
+\begin{theorem}[C1: Minimal consequential state]\label{thm:c1}
+$Q_T=X/\!\eqT$ is exact, and it is the coarsest exact state,
+uniquely up to bijective relabeling: if $q:X\to S$ is exact, then
+$q(x)=q(y)$ implies $x\eqT y$, so every exact state refines
+$Q_T$.
+\end{theorem}
+
+\begin{proof}
+If $q$ identified two states separated by some lawful future
+context, one state value would have to produce two different
+outputs, contradicting the factorization. Conversely the classes
+of $\eqT$ are defined precisely so
+that every future consequence is constant on them --- the theorem
+is the definitional content of exactness, made once so that
+everything downstream can cite it.
+\end{proof}
+
+When $\Cmax$ is additionally closed under composition of contexts
+with lawful continuations, $\eqT$ is a right congruence and $Q_T$
+carries the induced transition structure; under that closure
+hypothesis (and only under it), this is the common theorem
+underneath future-state minimization,
+Bellman-state sufficiency \cite{bellman}, consequential identity,
+doctrine equivalence, and automaton minimization
+\cite{myhill,nerode1958}.
+
+\begin{theorem}[C2: Canonical residue and fixed-domain closure]
+\label{thm:c2}
+For a proposed state $q:X\to S$, the residue fiber
+$R_T(s)=q^{-1}(s)/\!\eqT$ is the exact set of consequentially
+distinct worlds hidden inside the state value $s$; for
+$s\in q(X)$, the state is
+complete at $s$ iff the fiber is a single class.
+
+\emph{Fixed-domain closure classification.} With the admissible
+domain
+$X$ held fixed, a genuine unresolved residue can be removed only
+by: (1) refinement (more state/evidence), (2) receipt or lawful
+settlement that distinguishes or neutralizes the branches, or (3)
+an explicit task quotient after which the difference ceases to
+matter. Exhaustiveness is by inspection of what the residue
+depends on: with $X$ and $\Cmax$ fixed, $R_T(s)$ is a function of
+the state map $q$, the consequence data, and the task, and there
+is no fourth parameter available to change --- any removal must
+act through at least one of the three. The classes are not
+mutually exclusive (a receipt that distinguishes branches is also
+a refinement); the classification is exhaustive, not disjoint.
+Domain restriction is a separate assumption change and is
+logged as such.
+\end{theorem}
+
+For finite fibers, a classical fixed-length receipt selecting the
+consequential class requires $\lceil\log_2|R_T(s)|\rceil$ bits ---
+a model-specific scalarization of the canonical residue, not the
+definition of receipt.
+
+\begin{theorem}[C3: Control monotonicity]\label{thm:c3}
+If $\beta\subseteq\gamma$, every $\beta$-lawful protocol remains
+$\gamma$-lawful; hence minimum required settlement resource or
+primitive grade cannot increase when control access is enlarged.
+The comparison is over \emph{total} transitions: a postselected
+protocol enters only with its success/failure flag retained
+(doctrine 3).
+Stronger class-by-class no-resurrection statements require a model
+supplying functorial maps on receipt classes; they are
+persistence-module corollaries, not additional universal axioms.
+\end{theorem}
+
+C4 presupposes declared model data the four core axioms do not
+supply: a \emph{causal-cut structure}, assigning to each cut
+$\Sigma$ a complete cut-state map $C_\Sigma$ and a downstream map
+$D_\Sigma$. A cut is \emph{genuine} exactly when the task factors
+through its complete cut state --- the factorization is the
+definition, and the implication below is one line ($\ker$ here
+denotes the induced fiber partition of a map, not a linear
+kernel). The content of C4 is therefore not the implication but
+the conservation discipline it forces on any model that declares
+cuts.
+
+\begin{theorem}[C4: Receipt locality]\label{thm:c4}
+For every genuine causal cut $\Sigma$,
+$T=D_\Sigma\circ C_\Sigma$ and therefore
+$\ker C_\Sigma\subseteq\ker T$: whatever remains consequential
+downstream must have some representative in the complete cut state
+--- physical state, transcript, live receipt, pre-shared reference
+already counted on the cut, or completed settlement. The carrier
+can change; the factorization cannot silently disappear.
+\end{theorem}
+
+Specializations, each with its own declared ontology: the minimum
+zero-error message alphabet is a coloring problem for the
+consequential confusability graph \cite{shannon1956} --- in the
+side-information form, exactly the chromatic-number problem of
+\cite{witsenhausen1976}; correction
+compatibility is generally hypergraphic rather than pairwise; in
+the linear case the exact cut receipt rank is
+$\dim L(\ker H)$ when downstream knows $Hx$ and needs $Lx$;
+task-different upstream quantum states sharing a downstream
+context require perfectly distinguishable cut sectors. Fanout and
+locality bounds are consequences once the communication ontology
+and geometric propagation constraints are declared.
+
+\begin{theorem}[C5: Horizon states and openness]\label{thm:c5}
+Let $\Cmax$ carry a declared depth grading in which
+$\sim_{n+1}$ refines $\sim_n$, where $x\sim_n y$ means no lawful
+continuation of depth $\le n$
+distinguishes the two states for the task. Then
+$Q_n=X/\!\sim_n$ is the exact minimum state for horizon-$n$
+correctness, and $G(n)=\log_2|Q_n|$ (finite discrete case). When
+every $Q_n$ is finite, bounded $G(n)$ is equivalent to eventual
+stabilization of the nested future partitions; if in addition
+every context of $\Cmax$ is realized at some finite depth
+(depth exhaustion), stabilization yields a single
+finite future-complete state in that regime.
+\end{theorem}
+
+Both graded hypotheses are declared structure, not consequences
+of A1--A4; without depth exhaustion, $\eqT$ can be strictly finer
+than every $\sim_n$ and the final clause fails.
+
+This is the rigorous core of \emph{compositional openness}:
+\emph{compositionally finite} means $\sup_n G(n)<\infty$;
+\emph{depth-open} means each horizon is finite but
+$G(n)\to\infty$; \emph{width-open} means the exact state space is
+already infinite at finite depth (use covering complexity
+$G(n,\varepsilon)=\log_2 N_\varepsilon(Q_n)$ when a metric task
+approximation is available).
+
+\section{The optional higher receipt extension}\label{sec:higher}
+
+The set-level core is complete without higher homotopy. Models
+with genuine gauge, holonomy, higher coherence, or Postnikov
+structure may add the following explicit enhancement --- higher
+homotopy is part of the \emph{model}, never a consequence of
+quotienting a set.
+
+\textbf{H1 (Settlement-space enhancement).} For each
+task/region/boundary, a task-reduced settlement $\infty$-groupoid
+$Q_T(R)$ whose $\pi_0$ agrees with the ordinary consequential
+quotient.
+
+\textbf{H2 (Coherent gluing and acyclic localization).} Task
+reduction is a reflective localization $L_T$ with fully faithful
+inclusion of local objects, hence idempotence
+$L_TL_T\simeq L_T$ \cite[\S5.2.7]{lurie}. For renormalization use,
+constrained gluing
+must preserve $L_T$-equivalences \emph{in each variable
+separately}. Left-exact localizations are a clean sufficient
+model \cite[\S6.2.1]{lurie}; acyclic and plus-type
+\cite{quillenplus} localizations are
+generally not left-exact \cite{farjoun}, so preservation must be
+proved per model
+rather than assumed. The gluing/localization compatibility is a
+distributive law \cite{beck}; no stronger naturality condition is
+separately
+required, the two conditions being equivalent: given preservation,
+apply it to the localization unit $\eta_x$ (an $L_T$-equivalence
+by idempotence); conversely, for any $L_T$-equivalence $f$, the
+unit's naturality square expresses $L_TG f$ through
+$L_TG(L_Tf)$ --- $L_T$ of an honest equivalence --- and the two
+unit maps already handled.
+
+\textbf{H3 (Higher lift spaces).}
+$\mathfrak{Q}_R(b)=\mathrm{hofib}_b[\,Q_T(R)\to Q_T(\partial R)\,]$:
+empty fiber means no lawful lift; contractible fiber means
+complete higher settlement; noncontractible fiber means higher
+receipt structure remains. This is the homotopical enhancement of
+C2.
+
+\textbf{H4 (Postnikov obstruction flow).} Given a Postnikov tower
+with $k$-invariants $\kappa_n$ and a stage-$(n{-}1)$ settlement
+$f_{n-1}$, the next obstruction is
+$o_{n+1}(f_{n-1})=f_{n-1}^*\kappa_n$ \cite[\S4.3]{hatcher}; a
+vanishing obstruction
+yields a stage-$n$ lift which becomes the input to the next
+obstruction:
+$f_1\to o_3\to f_2\to o_4\to\cdots$. This is the exact meaning of
+``receipts among receipts'': a lawful settlement can become the
+boundary condition on which a higher lawfulness condition is
+evaluated.
+
+\begin{theorem}[H5: Coherent RG fixed point, scoped]\label{thm:h5}
+Let $G_b$ denote exact resource-constrained gluing of $b^d$ blocks
+and $R_b=L_TG_b$. Suppose the gluing family admits a
+scale-composition equivalence $\mu_{b,c}:G_bG_c\simeq G_{bc}$, and
+assume: \textnormal{(a$'$)} the $\mu_{b,c}$ are coherently
+associative (with the unit/coherence data of a semigroup action);
+\textnormal{(b$'$)} $G_b$ preserves $L_T$-equivalences in every
+variable separately; \textnormal{(c$'$)} $L_T$ is reflective with
+fully faithful inclusion. Then, together with the
+gluing/localization distributive law of H2,
+$R_bR_c\simeq R_{bc}$, and an exact
+fixed point $R_b(Q_*)\simeq Q_*$ persists at all iterated
+scales $b^n$ by functoriality and induction (finiteness of $Q_*$,
+where claimed, is a property of the model, not of this theorem).
+\end{theorem}
+
+\begin{proposition}[$\mu$ exists for scale-invariant caps]
+\label{prop:mu}
+For consumptive floor gluing with a scale-invariant cap (the
+one-use cap $B=(1,\dots,1)$, or any per-mark cap independent of
+region size) and full-ledger intermediates, $\mu$ exists at the
+set level and is the identity: by
+Theorem~\ref{thm:agg}\textnormal{(i)--(ii)}, both $G_bG_c$ and
+$G_{bc}$ consist of exactly the locally legal families whose
+union ledger meets the global cap --- ledgers are nonnegative, so
+each inner block's union ledger is dominated by the global one and
+the inner cap constraints are implied by the global cap whenever
+the cap does not grow with region size. Hence $G_bG_c=G_{bc}$ on
+the
+nose, and coherent associativity is trivial. (Under an extensive
+budget the inner cap is a genuinely extra restriction --- exactly
+the counterexample of Boundary~\ref{bd:h5}.) For set-level models
+this discharges hypothesis \textnormal{(a$'$)} outright.
+\end{proposition}
+
+\begin{boundary}[H5 scope is load-bearing]\label{bd:h5}
+The scale-composition equivalence $\mu$ \emph{can fail} for
+constrained gluing with extensive global budgets: a six-site
+laboratory counterexample gives $|G_2G_3|=400$ versus
+$|G_6|=756$ (witness usage $(0,0,0,0,2,2)$, legal globally but
+violating the inner block cap). Hypothesis (a$'$) holds for the
+flagship
+one-use floor because its cap is scale-invariant
+(Proposition~\ref{prop:mu}; the laboratory's $|G_2G_3|=|G_6|=7$
+corroborates the set equality), and likewise for
+per-block-local caps; hypotheses (b$'$)--(c$'$) remain per-model
+obligations wherever a nontrivial $L_T$ is in play. Any other
+budget family must supply a
+per-model $\mu$ and the hypotheses above before the semigroup law
+is invoked.
+\end{boundary}
+
+\section{Quantitative modules}\label{sec:quant}
+
+Quantities enter only downstream of the core, and only with their
+own hypotheses. Six axes remain permanently separate: essential
+structural grade; homotopy degree; future-state growth; physical
+settlement cost; carrier support and causal reach; and the
+integrality premium created by indivisible action ontology after
+the correct finite shadow is built.
+
+\subsection{Q-COST: budget-complete Bellman recursion}
+\label{sec:qcost}
+
+The correct regional Bellman recursion retains the shared budget
+explicitly:
+\[
+V_{12}(a,c;B)=\inf_{b,\,u_1,\,u_2}
+\bigl[\,V_1(a,b;u_1)+V_2(b,c;u_2)+C_{\text{match}}
+\,\bigr]
+\quad\text{s.t.}\quad \Agg(u_1,u_2,u_\varphi)\le B ,
+\]
+with $C_{\text{match}}$ the declared interface matching cost,
+$u_i$ the regional usage vectors, and $u_\varphi$ the interface
+usage determined by the matched boundary $b$.
+
+\begin{theorem}[Budget-blind recursion is unsound]\label{thm:blind}
+The canonical
+gadget has an \emph{empty} interface: each side owns a zero-cost
+action consuming the same unique shared one-use mark and a
+cost-$5$
+private action, with each side required to fire one action; then
+$V_{\mathrm{true}}=V_{\mathrm{budget}}=5$
+while $V_{\mathrm{blind}}=0$. No refinement of the
+interface-\emph{state} matching (the boundary data
+$\varphi$, with the ledger still blind) repairs this: the regions
+share no events, so every matching constraint is vacuous, and the
+coupling is carried entirely by the ledger. The
+premium $\Gamma_{\mathrm{budget}}=V_{\mathrm{constrained}}-
+V_{\mathrm{blind}}$ scales linearly ($k$ independent gadget copies
+give $\Gamma_{\mathrm{budget}}=5k$), so the blind recursion can
+retain $100\%$ relative error at every scale.
+\end{theorem}
+
+In the laboratory, the budget-aware program matched ground truth
+on $300/300$ random cost instances (a batch separate from the
+gluing instances of Remark~\ref{rem:lab}) while the budget-blind
+relaxation strictly
+undercounted on $70/300$ and, in $61$ of those, certified a finite
+value for a globally \emph{infeasible} instance.
+
+Budget-aware regional Bellman is exact \emph{only when} the global
+objective itself is region-decomposable once interface state and
+the full resource ledger are supplied; a clause or goal straddling
+both interiors is predicate non-locality, and no choice of $\Agg$
+can repair it (Boundary~\ref{bd:four}(2)).
+
+\subsection{Q-FIN: canonical clutter optimization}\label{sec:qfin}
+
+Only finite support-based monotone settlement systems admit this
+specialization. For a global finite problem, let
+$\mathrm{Good}\subseteq 2^A$ be the actual upward-closed
+exact-settlement predicate and build the canonical clutter from
+the \emph{complements} of the maximal bad supports:
+$S\in\mathrm{Good}$ iff $S\cap C\neq\emptyset$ for every $C$ in
+the canonical clutter. All LP duality, shadow prices, phase
+transitions, determinant witnesses, idealness,
+total-unimodularity, and minimally-nonideal-core questions must
+use this canonical incidence matrix (see \cite{cornuejols} for the
+clutter framework and \cite{edmondsfulkerson} for blocking
+duality); the
+older pairwise-obligation LP is permanently retired because
+transitive/joint resolution can make the pair matrix wrong.
+Regional decomposition requires the additional hypothesis that
+the canonical predicate is \emph{region-decomposable} through the
+declared interface state and resource ledger
+(Boundary~\ref{bd:four}(2)).
+
+\subsection{Canonical dual normalization}\label{sec:dual}
+
+For a raw future-context score $f_C$ and \emph{directed}
+settlement metric $d$, define the one-sided seminorm using the
+same ordered pair in numerator and denominator:
+\[
+L_C=\sup_{x,y}\ \frac{[f_C(x)-f_C(y)]_+}{d(x,y)},
+\qquad 0/0:=0,
+\]
+\[
+M_C(x)=\frac{f_C(x)-\sup_{g\in G_T}f_C(g)}{L_C}
+\ \ (0<L_C<\infty),
+\qquad M_C:=0 \text{ otherwise},
+\]
+assuming $G_T\neq\emptyset$ with finite settled supremum. Then
+$M_C(x)-M_C(y)\le d(x,y)$ and $\sup_{G_T}M_C=0$. The orientation
+is load-bearing: replacing $d(x,y)$ by $d(y,x)$ is invalid for a
+directed metric (it fails the Lipschitz claim on a fifth of random
+directed instances in the laboratory).
+
+\begin{proposition}[Variational characterization, scoped]
+\label{prop:opt}
+On the superlevel set $\{x: f_C(x)\ge\sup_{G_T}f_C\}$ ---
+equivalently, where $M_C\ge0$, which is where $M_C$ contributes to
+the witness bound below --- $M_C$ is the
+pointwise-largest representative of the positive affine ray
+$\{af_C+b:a>0\}$ satisfying the settled
+normalization $\sup_{G_T}M\le 0$ and the one-sided
+$1$-Lipschitz constraint.
+\end{proposition}
+
+\begin{proof}
+For $0<L_C<\infty$ (in the degenerate branch $M_C:=0$ by
+convention and no optimality is claimed): admissibility forces
+$aL_C\le1$ and $b\le -a\sup_{G_T}f_C$; with
+$b$ maximal, $M(x)=a\,(f_C(x)-\sup_{G_T}f_C)$, which is increasing
+in $a$ exactly where $f_C(x)\ge\sup_{G_T}f_C$, and $M_C$ takes the
+maximal slope $a=1/L_C$. The scoping is necessary: below the
+settled supremum the dependence reverses ($M(x)\to0^-$ as
+$a\to0^+$, so no pointwise-largest representative exists there),
+which is harmless for the sequel because negative witness values
+never improve $W_T$ against $S_T\ge0$.
+\end{proof}
+
+The classical anchor sits one level up: $S_T$ itself,
+$S_T(x)=\inf_{g\in G_T}d(x,g)$, is exactly the McShane extension
+\cite{mcshane1934} of the zero function on $G_T$ --- the largest
+$1$-Lipschitz potential vanishing on the settled set, in directed,
+one-sided form --- which is why the directed triangle inequality
+makes $S_T$ admissible and closes the equality half below.
+
+With $\mathcal{C}_{\mathrm{native}}\subseteq\Cmax$ the model's
+native context family (and $\equiv_{\mathrm{nat}}$ its
+equivalence),
+$W_T(x)=\sup_{C\in\mathcal{C}_{\mathrm{native}}}M_C(x)$ and
+$S_T(x)=\inf_{g\in G_T}d(x,g)$: always $W_T\le S_T$; the directed
+triangle inequality is required only for the equality half (it
+makes $S_T$ itself an admissible potential, so the gap
+$\delta_{\mathrm{cost}}=S_T-W_T$ measures native-family poverty
+rather than normalization failure). A single native continuation
+certifies the full cost at $x$ only when
+$\delta_{\mathrm{cost}}(x)=0$ \emph{and} the native supremum is
+attained. For state separation, take $f_C$ to be a declared
+scalarization of $\Obs_T(C,\cdot)$ (the tie to the core's
+observables is a modeling input, not automatic). The native
+equivalence is necessarily coarser
+($\equiv_{\max}\subseteq\equiv_{\mathrm{nat}}$), and
+$\Delta_{\mathrm{dual}}=\sup\{|M_C(x)-M_C(y)|:x\equiv_{\mathrm{nat}}y,\
+C\in\Cmax\}=0$ whenever the two equivalences coincide; the
+converse holds under nondegeneracy --- every separating context
+must have $L_C\in(0,\infty)$ and a separating scalarization,
+since the $M_C:=0$ convention silently deletes degenerate
+contexts (e.g.\ $d(x,y)=0$ with $f_C(x)\neq f_C(y)$ forces
+$L_C=\infty$) from the supremum. $L_C$ is a global
+supremum, so $M_C$ is not a licensed local witness score and
+$\Delta_{\mathrm{dual}}$
+is a global family-completeness gap, never a local invariant.
+
+\subsection{Q-LEV: multiscale settlement cost and leverage}
+\label{sec:qlev}
+
+\begin{theorem}[Cost-density convergence]\label{thm:qlev}
+Let the actual global settlement cost $T(V)$ be
+\emph{nondecreasing under region inclusion} and dependent on a
+region only through its volume (shape-independence); fix dimension
+$d$ and
+constants $c,C,q>0$ independent of the block scale $\ell$ (only
+the product $cC$ --- one interface constant --- enters); and
+suppose for every fixed $\ell$ (block volume $\ell^d$) and all
+$V$:
+\[
+T(V)\ \le\ \lfloor V/\ell^d\rfloor\,T(\ell^d)+T(r)
++cCV/\ell^{q}+o_\ell(V),
+\qquad 0\le r<\ell^d,
+\]
+with $o_\ell(V)/V\to0$ for each fixed $\ell$ (no uniformity in
+$\ell$ required). Then $T(V)/V$ converges to
+$\tau=\liminf_V T(V)/V$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+A Fekete-type argument \cite{fekete}, in the almost-subadditive
+style of \cite{hammersley}. Monotonicity gives $T(r)\le T(\ell^d)$,
+hence the ceiling form; for
+fixed $\ell$, $\limsup_V T(V)/V\le T(\ell^d)/\ell^d+cC/\ell^q$.
+Minimizing over $\ell$ gives $\limsup\le\tau_{\mathrm{cube}}
+:=\liminf_\ell T(\ell^d)/\ell^d$; monotonicity along a liminf
+sequence with $\ell_k=\lfloor V_k^{1/d}\rfloor$ gives
+$\tau_{\mathrm{cube}}\le\tau$.
+\end{proof}
+
+Without monotonicity the conclusion is \emph{false}. Explicitly:
+in $d=2$, $T(V)=V\cdot\mathbf{1}[V\text{ a perfect square}]$ has
+$T(\ell^2)=\ell^2$ for every $\ell$, so
+$\lceil V/\ell^2\rceil\,T(\ell^2)\ge V\ge T(V)$: the example
+satisfies the ceiling form that the monotonicity step produces,
+and it satisfies the displayed floor form as well with the
+admissible per-$\ell$ term $o_\ell(V)=\ell^2$ (constant in $V$;
+no uniformity in $\ell$ is required), while $T(V)/V$ oscillates in
+$\{0,1\}$ forever. With every slack term set to zero the floor
+form fails for it ($\ell=10$, $V=144$: $100+0<144$) --- which is
+the point: monotonicity is exactly what carries floor to ceiling.
+(In $d=1$ the floor form alone forces convergence, since cube
+volumes exhaust all volumes and $\tau_{\mathrm{cube}}=\tau$
+automatically; the parity cost $T(V)=V\cdot\mathbf{1}[V\text{
+even}]$ kills only the weaker divisible-volumes variant of the
+recursion and is not needed here.) The hypothesis is
+load-bearing for everything downstream:
+
+\begin{corollary}[Leverage law]\label{cor:lev}
+For actual settled output $v_-V\le Y(V)\le v_+V$ with $v_->0$: if
+$\liminf_V T(V)/V=0$ then $T(V)=o(V)$ and
+$T(V)/Y(V)\to0$ (unbounded leverage); if
+$\liminf_V T(V)/V=\tau>0$ then
+$\limsup_V Y(V)/T(V)\le v_+/\tau$ (bounded leverage). The
+bounded-leverage branch is triggered by the liminf, not the
+limsup, of the cost density.
+\end{corollary}
+
+\section{Model atlas}\label{sec:atlas}
+
+Models test the core; they do not define it. Model-atlas claims
+are never premises for the core.
+
+\subsection{Event floor (FL) --- green}\label{sec:atlas-fl}
+
+The event floor --- one-use marks, events consuming mark subsets,
+settlements meeting regional goals --- is the decisive model
+showing why A3/A4 must be resource-constrained. Its exact
+amalgamation is Theorem~\ref{thm:agg}; its four validity
+boundaries are Boundary~\ref{bd:four}; its budget premium is
+Theorem~\ref{thm:blind}. Correct representation: local legality
+$+$ compatibility witness $+$ full global consumption ledger.
+
+\subsection{Complexness networks (CX) --- green}\label{sec:atlas-cx}
+
+The strongest operational model of \emph{presentation order versus
+essential operational order} is the resource theory of complexness
+references in real quantum networks
+\cite{alpha1,alpha2}, built on the real-vs-complex network
+falsification results \cite{renou2021,wgs2025}. Real-vector-space
+strategies carry transpose-charge/frame-character structure; the
+charge code $H(\sigma)$ is a useful magnitude-blind monotone but
+is \emph{not} the C1 minimal consequential state; frame-character
+statistics alone are Abelian and classically simulable, and
+nonfree behavior requires their coupling to noncommuting payload.
+Embedding and access are part of the operational object: the same
+density operator under a different declared holder partition or
+control doctrine is a
+different resource scenario. High-weight frame structure can be
+bound under a fine partition yet accessible after declared
+coarsening or auxiliary activation \cite{smolin2001,alpha2}; used
+codewords are realization-relative, not intrinsic primitive
+receipt classes. The hostile-audited frame-bus family
+\cite{alpha2} yields $\Omega^{\otimes n}$ (with
+$\Omega=\tfrac14(I-J\otimes J)$ the maximal pairwise reference)
+exactly from one
+auxiliary --- the model behind the discipline ``puncture before
+promote'': high presentation weight does not imply essential high
+receipt order.
+
+CX also exhibits a division of labor central to receipt theory:
+the coordinating frame receipt may be Abelian and broadcastable
+even though the consequential payload making the network nonfree
+is noncommuting. \emph{Receipts need not contain the payload
+value; they can coordinate how payload-bearing structures fit
+together.} The atlas audit found CX consistent with the core
+without reopening it, subject to three paper-level wording
+repairs (embedding-relative vs.\ existential usefulness;
+stock-flow catalyst accounting; scoped ``irreducible'') and one
+proof obligation: the general exact catalytic-restoration claim
+for arbitrary frame-code puncturing. A theorem establishing a
+nonzero target sector or positive rate does not automatically
+establish an exact decoupled product in every general frame-code
+case; the obligation has since been discharged computationally on
+a decisive overlapping-code family (with an exact
+$(-1)^{r}h$ correction rule), while the fully general case rests
+on an analytic substitution argument not yet independently
+checked.
+
+\subsection{Diachronic identity (ID) --- green}
+
+Erase primitive persistence. Let $\mathrm{Thr}(\bar H)$ be the
+lawful threadings of the anonymous affine history; quotient first
+by the actual gauge group $\mathrm{Aut}(\bar H,T)$, then apply
+future-consequential equivalence to the remaining orbit classes.
+Identity is \emph{rigid} when one gauge orbit remains,
+\emph{consequentially gauge} when several structural orbits have
+identical futures, and \emph{receipt-bearing} when multiple
+consequential threading classes survive. A genuine middle-class
+example requires threadings not related by any automorphism yet
+future-equivalent for the chosen coarse task. The symmetric
+$K_{2,2}$
+swap is rigid up to gauge and permanently retired as an ambiguity
+witness.
+
+\subsection{Doctrine and law selection (LAW) --- green}
+
+Candidate doctrines compatible with finite evidence form the
+space $X$; C1/C2 give the consequential law classes. A selector,
+Occam rule, prior, or regularizer may define a decision policy but
+does not collapse the exact doctrine residue unless promoted to an
+explicit assumption or task quotient. The law itself is not exempt
+from erasure-first analysis.
+
+\subsection{Holonomy and Yang--Mills interface (YM) --- yellow}
+
+The core specifies what a successful Yang--Mills application would
+need: a task-reduced settlement state, causal/interface
+restriction maps, resource-compatible gluing, and the relevant
+holonomy or higher obstruction data. The framework does
+\emph{not} establish that four-dimensional quantum Yang--Mills
+admits this model or that the mass gap reduces to receipt
+structure. YM is a research application, not evidence for the
+foundation.
+
+\subsection{Higher coherence laboratories (HG) --- green family}
+\label{sec:atlas-hg}
+
+Explicit $2$-type and $3$-type obstruction-flow laboratories: a
+strict crossed module $\mathbb{Z}_4\to\mathbb{Z}_4$ realizes the
+nonzero $H^3(C_2;C_2)$ assembly class; the minimal $2$-crossed
+module \cite{conduche} $L=M=\mathbb{Z}_2$, $N=0$, zero boundaries,
+Peiffer lifting $\{m,m'\}=mm'$ is round-2 verified: all axioms
+hold, $\pi_2=\pi_3=\mathbb{Z}_2$, $\pi_1=0$, and
+$\kappa_3=u^2$ is the nontrivial simply connected $3$-type.
+Structurally, $\partial_2=0$ makes the first Peiffer-lifting axiom
+vacuous (freeing the lifting) and forces $L$ abelian; the clean
+algebraic frame is Baues' \emph{quadratic module} \cite{baues}:
+the lifting factors through $C\otimes C$ with
+$C=(\operatorname{coker}\partial_2)^{\mathrm{ab}}$ ($=M$ here,
+since $\partial_2=0$ and $M$ is abelian), and
+$\omega(1\otimes1)=1$ is the nonzero quadratic
+$k$-map. Coupled examples ($\delta y=q^3$; the $\mathbb{CP}^2$
+laboratory $o_4(y)=y\cup y$) demonstrate that a lawful lower-stage
+settlement can become input to a higher obstruction ---
+\emph{generative obstruction flow}, not the claim that every
+settlement necessarily creates another problem.
+
+\section{Provenance: what adversarial verification killed and
+repaired}\label{sec:provenance}
+
+The architecture above is the survivor of two hostile rounds; the
+kills are part of the theory's evidence. Round one (seven
+structural findings, treated as authoritative):
+
+\begin{enumerate}
+\item \emph{Ordinary descent on the one-use floor} --- killed;
+replaced by resource-graded constrained gluing and the
+budget-complete Bellman recursion.
+\item \emph{Quotient-set homotopy and contractible-$E$ delooping}
+--- killed; higher settlement space made an explicit optional
+axiom with acyclic localization and coherence.
+\item \emph{Doctrine-relative no-resurrection} --- killed; one
+fixed ambient maximal context class (A1), control doctrines acting
+covariantly.
+\item \emph{Contractibility/$\pi_0$ equivocation in identity} ---
+killed; identity rebuilt from gauge orbits and consequential
+classes on $\pi_0$.
+\item \emph{The pairwise-obligation LP} --- killed; optimization
+rebuilt on the canonical clutter of the true predicate.
+\item \emph{Free-block leverage and the intrinsic payload ceiling}
+--- killed; explicit cost recursion with a liminf cost-density
+criterion; actual output replaces marginal-payload fictions.
+\item \emph{The unnormalized dual gap} --- killed; canonical
+one-sided Lipschitz normalization; native equality only at zero
+normalized gap.
+\end{enumerate}
+
+Round two (two independent refutation-first agents, every
+computable claim machine-checked, scripts shipped in the paper's
+repository) amended the
+frozen text without reopening the architecture --- typing and
+scope repairs, not new principles: the floor amalgamation law
+(Theorem~\ref{thm:agg}, with the verification counts reported
+there and in Theorem~\ref{thm:blind}); the H5 scope and hypotheses
+(Boundary~\ref{bd:h5}); the missing monotonicity hypothesis for
+Q-LEV (Theorem~\ref{thm:qlev}, with the two counterexamples that
+kill the unrepaired statement); the pinned dual normalization
+(\S\ref{sec:dual}); and the verified higher laboratory
+(\S\ref{sec:atlas-hg}). Global patches of the same character were
+applied across the source corpus; several concern apparatus
+(receipt currents, $\tau$-Stokes identities, cut-complexity
+cells, homotopy cardinality) that this paper does not develop and
+are recorded here only so the provenance is complete, with the
+definitions living in the frozen source baseline (shipped verbatim
+as \texttt{source/} in the repository):
+homotopy cardinality uses the genuine component sum under
+$\pi$-finiteness; covariant transport in Stokes/receipt-current
+formulas is flat unless curvature terms are explicit; regional
+balance implies local anomaly freedom only over admissible
+elementary cells (or a spanning family of region chains); cut
+complexity is defined from explicit $m$-cell sets $S$ via
+$D(S)=B\cup\mathrm{cl}(S)$ with
+$\kappa(D(S))=\sum_{\sigma\in S}w_\sigma$; gauge optimization in
+relative cohomology uses relative cochains; capability
+monotonicity requires total
+transitions (postselection retains its branch accounting); and the
+closure classification holds the domain fixed, logging domain
+restriction separately.
+
+\section*{Reproducibility}
+
+The verification laboratories accompany the paper: the floor
+gluing/Bellman laboratory (\texttt{verify/floor-lab/};
+brute-force ground truth on
+$1{,}200$ randomly generated two- and three-region instances; the
+budget-aware vs.\
+budget-blind comparison; the $5$-vs-$0$ gadget and its $k$-copy
+scaling) and the referee scripts (\texttt{verify/referee/}) for
+the round-2 algebra items
+(the $2$-crossed-module axiom check; the extensive-budget
+counterexample to $\mu$; the Q-LEV counterexamples and the
+monotone bootstrap; the $200{,}000$-trial directed-metric test of
+the dual normalization). The complexness-networks model system is
+independently published with its own machine-verified cores
+\cite{alpha1,alpha2}.
+
+\appendix
+
+\section{Permanently retired formulations}\label{app:retired}
+
+Historical dead ends; not alternate formulations, and not to be
+reintroduced without a new hostile counter-audit. Ordinary
+effective descent for the one-use event floor. Unconstrained
+pullback Bellman recursion for shared budgets. Higher homotopy
+inferred from an ordinary quotient set. Delooping a contractible
+exact glued state through a reflective minimization.
+Doctrine-relative definitions of consequential equivalence in
+no-resurrection arguments. The symmetric $K_{2,2}$
+perfect-matching swap as a genuine identity ambiguity. The
+pairwise-obligation LP/dual as the universal finite closure
+optimization. The intrinsic marginal-payload ceiling for leverage.
+Leverage proofs treating coordination within diverging blocks as
+free. Unnormalized $\Delta_{\mathrm{dual}}$, or claims that one
+continuation certifies full cost at positive normalized native
+gap. Non-componentwise homotopy cardinality without
+$\pi$-finiteness. Nonflat $\tau$-Stokes identities presented as
+flat conservation laws. Postselection capability monotonicity
+without the success/failure flag. Closure-trichotomy claims that
+silently change the admissible domain. Static net-ledger A3/A4
+composition for resource-producing/returning events when
+sequencing changes
+feasibility. Regional Q-FIN factorization for canonical clutters
+with genuinely non-local goal clauses. Q-LEV convergence from the
+multiscale recursion without monotonicity of $T$ under region
+inclusion. H5 semigroup claims for arbitrary extensive global
+budgets without a verified scale-composition equivalence $\mu$.
+
+\begin{thebibliography}{99}
+
+\bibitem{myhill} J.~Myhill, \emph{Finite automata and the
+representation of events}, Technical Report 57-624, Wright Air
+Development Center (1957), 112--137.
+
+\bibitem{nerode1958} A.~Nerode, \emph{Linear automaton
+transformations}, Proc. Amer. Math. Soc. \textbf{9} (1958),
+541--544. doi:10.1090/S0002-9939-1958-0135681-9.
+
+\bibitem{bellman} R.~Bellman, \emph{Dynamic Programming},
+Princeton University Press (1957).
+
+\bibitem{shannon1956} C.~E. Shannon, \emph{The zero error capacity
+of a noisy channel}, IRE Trans. Inform. Theory \textbf{2} (1956),
+8--19.
+
+\bibitem{witsenhausen1976} H.~S. Witsenhausen, \emph{The zero-error
+side information problem and chromatic numbers}, IEEE Trans.
+Inform. Theory \textbf{22} (1976), 592--593.
+
+\bibitem{ahlswede} R.~Ahlswede, N.~Cai, S.-Y.~R. Li, R.~W. Yeung,
+\emph{Network information flow}, IEEE Trans. Inform. Theory
+\textbf{46} (2000), 1204--1216.
+
+\bibitem{rockafellar} R.~T. Rockafellar, \emph{Convex Analysis},
+Princeton University Press (1970).
+
+\bibitem{mcshane1934} E.~J. McShane, \emph{Extension of range of
+functions}, Bull. Amer. Math. Soc. \textbf{40} (1934), 837--842.
+
+\bibitem{fekete} M.~Fekete, \emph{\"Uber die Verteilung der
+Wurzeln bei gewissen algebraischen Gleichungen mit ganzzahligen
+Koeffizienten}, Math. Z. \textbf{17} (1923), 228--249.
+doi:10.1007/BF01504345.
+
+\bibitem{hammersley} J.~M. Hammersley, \emph{Generalization of the
+fundamental theorem on sub-additive functions}, Proc. Cambridge
+Philos. Soc. \textbf{58} (1962), 235--238.
+
+\bibitem{rota} G.-C. Rota, \emph{On the foundations of
+combinatorial theory I: Theory of M\"obius functions},
+Z. Wahrscheinlichkeitstheorie \textbf{2} (1964), 340--368.
+
+\bibitem{cornuejols} G.~Cornu\'ejols, \emph{Combinatorial
+Optimization: Packing and Covering}, SIAM CBMS-NSF Regional
+Conference Series \textbf{74} (2001).
+
+\bibitem{edmondsfulkerson} J.~Edmonds, D.~R. Fulkerson,
+\emph{Bottleneck extrema}, J. Combin. Theory \textbf{8} (1970),
+299--306.
+
+\bibitem{hatcher} A.~Hatcher, \emph{Algebraic Topology}, Cambridge
+University Press (2002).
+
+\bibitem{lurie} J.~Lurie, \emph{Higher Topos Theory}, Annals of
+Mathematics Studies \textbf{170}, Princeton University Press
+(2009).
+
+\bibitem{farjoun} E.~Dror Farjoun, \emph{Cellular Spaces, Null
+Spaces and Homotopy Localization}, Lecture Notes in Mathematics
+\textbf{1622}, Springer (1996).
+
+\bibitem{beck} J.~Beck, \emph{Distributive laws}, in Seminar on
+Triples and Categorical Homology Theory, Lecture Notes in
+Mathematics \textbf{80}, Springer (1969), 119--140.
+
+\bibitem{quillenplus} D.~Quillen, \emph{Cohomology of groups},
+Actes Congr\`es Intern. Math. (Nice, 1970), Tome 2,
+Gauthier-Villars, Paris (1971), 47--51.
+
+\bibitem{conduche} D.~Conduch\'e, \emph{Modules crois\'es
+g\'en\'eralis\'es de longueur 2}, J. Pure Appl. Algebra
+\textbf{34} (1984), no.~2--3, 155--178.
+doi:10.1016/0022-4049(84)90034-3.
+
+\bibitem{baues} H.-J. Baues, \emph{Combinatorial Homotopy and
+4-Dimensional Complexes}, de Gruyter Expositions in Mathematics
+\textbf{2}, Walter de Gruyter, Berlin (1991).
+doi:10.1515/9783110854480.
+
+\bibitem{renou2021} M.-O. Renou, D.~Trillo, M.~Weilenmann,
+T.~P. Le, A.~Tavakoli, N.~Gisin, A.~Ac\'in, M.~Navascu\'es,
+\emph{Quantum theory based on real numbers can be experimentally
+falsified}, Nature \textbf{600} (2021), 625--629.
+doi:10.1038/s41586-021-04160-4.
+
+\bibitem{wgs2025} M.~Weilenmann, N.~Gisin, P.~Sekatski,
+\emph{Partial independence suffices to rule out Real Quantum
+Theory experimentally}, Phys. Rev. Lett. \textbf{135} (2025),
+180201. arXiv:2502.20102.
+
+\bibitem{smolin2001} J.~A. Smolin, \emph{Four-party unlockable
+bound entangled state}, Phys. Rev. A \textbf{63} (2001), 032306.
+doi:10.1103/PhysRevA.63.032306.
+
+\bibitem{alpha1} S.~Douglas, \emph{The Resource Theory of
+Complexness References in Real Quantum Networks}, v1.0.1 (2026).
+Zenodo: doi:10.5281/zenodo.21910329 (this version); concept
+doi:10.5281/zenodo.21907062.
+
+\bibitem{alpha2} S.~Douglas, \emph{The Frame Bus: Exact
+Amplification and Catalysis of Complexness References in Real
+Quantum Networks}, v1.0.0 (2026). Zenodo:
+doi:10.5281/zenodo.21911081 (this version); concept
+doi:10.5281/zenodo.21911080.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Receipt Theory: Erasure, Composition, and Provenance in Finite Answerability"
+authors:
+  - family-names: Douglas
+    given-names: Seth
+    orcid: "https://orcid.org/0009-0007-4708-3252"
+    email: apsiape@gmail.com
+version: 1.0.0
+date-released: 2026-08-12
+license: CC-BY-4.0
+repository-code: "https://github.com/Apsiape/receipt-theory"
+abstract: >-
+  A task-relative theory of finite representation built on three
+  operational laws (erasure, composition, provenance). A four-axiom
+  core yields the minimal consequential state, canonical residue
+  fibers, a closure classification, receipt locality, and a
+  horizon-state theorem; the floor amalgamation law for one-use
+  resources is proved as an identity (inclusion-exclusion over the
+  actual overlap) with a charted validity boundary; quantitative
+  modules cover budget-complete Bellman recursion, canonical-clutter
+  optimization, witness-cost duality, and multiscale leverage; an
+  optional homotopical extension gives a scoped renormalization
+  fixed-point theorem. Ships with the verification laboratories,
+  the adversarial referee scripts, and the frozen internal baseline
+  the paper was drafted from. Generalizes the closure content of
+  the finite-contact program; the complexness-networks papers are
+  its worked quantum model system.
