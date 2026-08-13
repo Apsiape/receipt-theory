@@ -92,7 +92,7 @@ python item4.py       # dual normalization, 200k trials
 
 ## Citation
 
-See `CITATION.cff`. Archived at Zenodo: doi:10.5281/zenodo.21911510 (concept, resolves to latest); this version: doi:10.5281/zenodo.21911511.
+See `CITATION.cff`. Archived at Zenodo: doi:10.5281/zenodo.21911510 (concept, resolves to latest); this version (v1.0.1): doi:10.5281/zenodo.21911736.
 
 ## License
 
