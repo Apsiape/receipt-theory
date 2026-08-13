@@ -101,6 +101,17 @@ baseline under CC BY 4.0.
 
 ## Changelog
 
+- **v1.0.1** (2026-08-12): resolves the one obligation left open at
+  first release. The general catalytic-restoration claim of the
+  complexness atlas has been settled by scoping: the fully general
+  decoupled-product form fails (explicit counterexamples, one
+  rank-obstructed), the exact characterization is auxiliary-pair
+  alignment plus pair-block disjointness, and the target-pair
+  reference is exact unconditionally. The atlas section and
+  abstract record the resolution; details and engines in
+  complexness-networks v1.0.2 (doi:10.5281/zenodo.21911717). No
+  other statement is affected.
+
 - **v1.0.0** (2026-08-12): initial release. Drafted from the frozen
   internal baseline Core 0.2.1-R2 through three adversarial referee
   rounds (fidelity, citations, hostile blind review); the referee
