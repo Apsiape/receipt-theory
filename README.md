@@ -1,6 +1,6 @@
 # Receipt Theory: Erasure, Composition, and Provenance in Finite Answerability
 
-<!-- DOI badge added after Zenodo archiving is enabled -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21911510.svg)](https://doi.org/10.5281/zenodo.21911510)
 
 A task-relative theory of finite representation built on three
 operational laws. **Erasure**: two states may be identified exactly
@@ -92,8 +92,7 @@ python item4.py       # dual normalization, 200k trials
 
 ## Citation
 
-See `CITATION.cff`. Zenodo archiving pending; DOI will be recorded
-here on the first tagged release.
+See `CITATION.cff`. Archived at Zenodo: doi:10.5281/zenodo.21911510 (concept, resolves to latest); this version: doi:10.5281/zenodo.21911511.
 
 ## License
 
