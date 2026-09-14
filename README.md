@@ -62,12 +62,18 @@ doi:10.5281/zenodo.21911080).
   brute-force ground truth on randomly generated two- and
   three-region instances; the amalgamation-convention comparison;
   associativity and ledger-truncation tests; the budget-aware vs.
-  budget-blind Bellman comparison and the 5-vs-0 gadget.
+  budget-blind Bellman comparison and the 5-vs-0 gadget; and, for the
+  producing-event regime, the walk characterisation of schedulability
+  checked against exhaustive scheduling and the adversarial search for
+  an over-accepting glue.
 - `verify/referee/` — the round-2 referee scripts: the 2-crossed-
   module axiom check, the extensive-budget counterexample to the
   scale-composition equivalence, the cost-recursion counterexamples
   and monotone bootstrap, and the 200,000-trial directed-metric
   test of the dual normalization.
+- `verify/run_all.py` and `verify/expected/` — the reproducibility
+  gate. Every script is deterministic, its full output is pinned, and
+  the runner compares byte for byte and exits nonzero on any drift.
 - `source/` — the frozen internal baseline (Core 0.2.1-R2) from
   which the paper was drafted, shipped verbatim so the paper's
   provenance claims are auditable.
