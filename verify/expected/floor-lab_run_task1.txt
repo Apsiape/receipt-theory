@@ -1,0 +1,48 @@
+==============================================================================
+TASK 1 -- 2-region gluing conventions vs brute-force ground truth
+==============================================================================
+
+batch feasible-filtered: 250 instances
+   OLD   ok= 171  FAIL=  79
+   A     ok= 171  FAIL=  79
+   B     ok= 250  FAIL=   0
+
+batch unfiltered: 150 instances
+   OLD   ok= 127  FAIL=  23
+   A     ok= 127  FAIL=  23
+   B     ok= 150  FAIL=   0
+
+total instances                 : 400
+union-map injectivity failures  : 0
+instances where OLD != truth    : 102 (25.5%)
+|OLD| - |truth| : mean=3.86 median=2.0 max=88 min=1
+   histogram: [(1, 35), (2, 29), (3, 9), (4, 12), (5, 3), (6, 3), (7, 2), (8, 1), (9, 3), (12, 2), (14, 1), (18, 1), (88, 1)]
+|OLD|/|truth| (truth>0): mean=2.256 max=6.000
+instances where BOTH A and B fail: 0
+
+GLOBAL VERDICT:
+   OLD   ok=298  FAIL=102
+   A     ok=298  FAIL=102
+   B     ok=400  FAIL=0
+
+------------------------------------------------------------------------------
+MINIMAL WITNESS killing OLD and convention A (partitional):
+------------------------------------------------------------------------------
+  e0: consumes [0, 3]  cost=4  regions=[0]
+  e1: consumes [0, 3, 5]  cost=5  regions=[0, 1]
+  e2: consumes [3, 5]  cost=0  regions=[0]
+  e3: consumes [3]  cost=5  regions=[0, 1]
+  e4: consumes [5]  cost=3  regions=[0, 1]
+  e5: consumes [0, 3]  cost=9  regions=[1]
+  e6: consumes [4]  cost=8  regions=[0]
+  e7: consumes [5]  cost=8  regions=[1]
+  e8: consumes [3, 5]  cost=6  regions=[0, 1]
+  R1: marks=[0, 1, 3, 4, 5] events=[0, 1, 2, 3, 4, 6, 8] goal=[[4], [6], [0]]
+  R2: marks=[0, 2, 3, 5] events=[1, 3, 4, 5, 7, 8] goal=[[4]]
+  shared marks  = [0, 3, 5]
+  shared events = [1, 3, 4, 8]
+  |truth|=1  |OLD|=2  |A|=2  |B|=1
+  SPURIOUS glued settlement [0, 4, 5, 6] : nu=(2, 0, 0, 2, 1, 1)
+     w1=[0, 4, 6] nu1=(1, 0, 0, 1, 1, 1)
+     w2=[4, 5] nu2=(1, 0, 0, 1, 0, 1)
+     marks consumed twice globally: [0, 3]

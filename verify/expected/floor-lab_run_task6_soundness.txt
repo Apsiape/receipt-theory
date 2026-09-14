@@ -1,0 +1,17 @@
+==============================================================================
+TASK 6 -- does the producing-model glue ever OVER-accept?
+==============================================================================
+
+[S1] net ledger ALONE is unsound: (a->b),(b->a) on empty stock have
+     zero net usage and no firing order -- reproduced: True
+[S2] walk characterisation vs exhaustive scheduling on 26358 subsets: mismatches = 0
+[S3.0] marks=(5, 7) stock_p=0.55 prod_p=0.5: instances=3973 over-acceptances=0
+[S3.1] marks=(3, 4) stock_p=0.25 prod_p=0.8: instances=3978 over-acceptances=0
+[S3.2] marks=(2, 3) stock_p=0.2 prod_p=0.9: instances=3946 over-acceptances=0
+[S3.3] marks=(3, 5) stock_p=0.1 prod_p=0.95: instances=3995 over-acceptances=0
+
+[S3] over-acceptances in 16000 instances: 0
+     the local-settlement filter, not the ledger, supplies the token;
+     the paper proves it (Prop. constrained gluing never over-accepts).
+
+GATE OK -- all pinned outcomes reproduced.

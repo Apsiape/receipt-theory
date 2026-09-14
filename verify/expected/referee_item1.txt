@@ -1,0 +1,8 @@
+2-crossed module axiom check FAILURES: NONE
+pi_3 = ker d2 = [0, 1] -> order 2
+pi_2 = ker d1 / im d2 : 2 / 1 -> order 2
+pi_1 = N / im d1 -> order 1 (N trivial)
+omega: {0: 0, 1: 1}
+polarization b(m,m')={m,m'}+{m',m}: {(0, 0): 0, (0, 1): 0, (1, 0): 0, (1, 1): 0}
+omega quadratic-law check omega(m+m')=omega(m)+omega(m')+b(m,m'): True
+omega(1 tensor 1) = {1,1} = 1

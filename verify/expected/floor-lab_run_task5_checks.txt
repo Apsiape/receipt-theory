@@ -1,0 +1,2 @@
+[C1] 400 instances: {'OLD_superset': 400, 'B_subset_OLD': 400, 'B_eq_truth': 400}
+[C2] producing-mark model: {'instances': 400, 'truths': 8788, 'truths_with_non_settlement_restriction': 975, 'instances_with_broken_restriction': 83}

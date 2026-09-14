@@ -27,7 +27,9 @@ Gluing conventions tested (all are candidate Agg maps, cap B = (1,...,1)):
   MOB  : full Moebius/nerve inclusion-exclusion for k regions:
          sum_i nu_i - sum_{i<j} nu_ij + sum_{i<j<k} nu_ijk - ... <= 1.
   PAIR : local feasibility + agreement + convention B on EVERY PAIR only
-         (no genuine triple term).
+         (no genuine triple term).  Distinguishing PAIR from MOB requires
+         instances carrying an event owned by all k regions, which the
+         generator emits only under triple_overlap=True.
 """
 from __future__ import annotations
 import itertools, random
@@ -267,7 +269,15 @@ def gen_instance(rng: random.Random, n_regions=2, force_line=False,
     ev_owner: List[Tuple[int, ...]] = []
     for _ in range(n_events):
         r = rng.random()
-        if r < .25:                      # shared event: lives in >=2 regions
+        triple_common = set()
+        if triple_overlap and k >= 3:
+            triple_common = set(Ms[0])
+            for t in range(1, k):
+                triple_common &= Ms[t]
+        if triple_common and r < .15:    # event owned by ALL k regions
+            owners = tuple(range(k))     # exercises the nerve's k-fold term
+            pool = sorted(triple_common)
+        elif r < .25:                    # shared event: lives in >=2 regions
             i, j = rng.sample(range(k), 2)
             common = Ms[i] & Ms[j]
             if not common:

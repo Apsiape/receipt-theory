@@ -1,0 +1,4 @@
+A d=1 tileable-only, T=0 on evens/V on odds: recursion holds=True  liminf~0.0000 limsup~1.0000  lim exists=False
+B d=2 all-V ceiling, T=V on perfect squares / 0 else: recursion holds=True  liminf~0.0000 limsup~1.0000  lim exists=False
+C d=2 all-V, monotone T=0.5V+10*sqrt(V): recursion holds=True  liminf~0.6581 limsup~0.7236  lim exists=False
+D d=2 monotone, oscillating marginal density: recursion holds=True  liminf~0.4129 limsup~0.4938  lim exists=False

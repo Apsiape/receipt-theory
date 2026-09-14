@@ -1,0 +1,3 @@
+one-use style, SCALE-INVARIANT cap (total<=1): |G2G3|=7 |G6|=7  equal=True
+EXTENSIVE cap B_R = |R| (total<=n): |G2G3|=400 |G6|=756  equal=False
+   in G6 but NOT in G2.G3 (mu_{2,3} FAILS): [(0, 0, 0, 0, 1, 3), (0, 0, 0, 0, 2, 2), (0, 0, 0, 0, 2, 3)]

@@ -10,7 +10,7 @@ W4  NON-AFFINE CAPS: mark capacities in {1,2,3} and multiset consumption.
 W5  PRODUCING EVENTS (catalysts / returned stock): ledger in Z^M, feasibility
     = SCHEDULABILITY, not net-count.
 """
-import random, itertools
+import random, itertools, sys
 from collections import Counter
 from fcglue_lab import *
 
@@ -202,11 +202,13 @@ def w4(n=300):
     return c
 
 
-def schedulable(events, w, nm, stock0):
-    """exists a firing ORDER keeping stock >= 0 (greedy is exact here: firing
-    an enabled event never disables another, since production only adds)."""
+def _greedy_order(events, w, nm, stock0):
+    """Fast path: fire any enabled event, in arbitrary order, never backtrack.
+    INCOMPLETE once events consume -- see firing_order() -- so it is only used
+    as a one-sided fast path (greedy success implies schedulability)."""
     stock = list(stock0)
     rem = set(w)
+    order = []
     progress = True
     while rem and progress:
         progress = False
@@ -217,8 +219,53 @@ def schedulable(events, w, nm, stock0):
                 for m, k in events[e].prod.items():
                     stock[m] += k
                 rem.discard(e)
+                order.append(e)
                 progress = True
-    return not rem
+    return order if not rem else None
+
+
+def firing_order(events, w, nm, stock0):
+    """EXACT: return a firing ORDER of exactly the events in w that keeps stock
+    >= 0 throughout, or None if no such order exists.  Memoized depth-first
+    search over enabled events.
+
+    Greedy is NOT exact once events consume, because firing an enabled event
+    can disable another.  Minimal witness, with one token of mark a:
+        e1 = (a -> .)   e2 = (a -> a)
+    firing e1 first strands e2, firing e2 first succeeds.  The greedy verdict
+    then depends on the arbitrary iteration order of the event indices, which
+    is by itself proof that it is not a predicate of the instance.
+    """
+    fast = _greedy_order(events, w, nm, stock0)
+    if fast is not None:                     # greedy success is always genuine
+        return fast
+    seen = set()
+
+    def rec(rem, stock):
+        if not rem:
+            return []
+        key = (rem, stock)
+        if key in seen:
+            return None
+        seen.add(key)
+        for e in rem:
+            if all(stock[m] >= k for m, k in events[e].cons.items()):
+                st = list(stock)
+                for m, k in events[e].cons.items():
+                    st[m] -= k
+                for m, k in events[e].prod.items():
+                    st[m] += k
+                tail = rec(rem - {e}, tuple(st))
+                if tail is not None:
+                    return [e] + tail
+        return None
+
+    return rec(frozenset(w), tuple(stock0))
+
+
+def schedulable(events, w, nm, stock0):
+    """exists a firing ORDER keeping stock >= 0."""
+    return firing_order(events, w, nm, stock0) is not None
 
 
 def w5(n=400):
@@ -307,15 +354,36 @@ def w5(n=400):
     return made, c, ex
 
 
+# Pinned outcomes.  This pass is ADVERSARIAL: a nonzero FAIL count is a
+# FINDING, not an error.  What must not change silently is the finding, so the
+# gate pins the numbers and any drift exits nonzero.
+BASELINE = {
+    "W0": {"same": 300},
+    "W1": {"ok": 385, "FAIL": 15, "spurious": 0, "missing": 15},
+    "W2": {"touch=False_ok": 191, "touch=True_ok": 81, "touch=True_FAIL": 28},
+    "W3": {"ok": 200, "FAIL": 100},
+    "W4": {"ok": 300},
+    "W5": {"ok": 317, "FAIL": 83, "missing": 83},
+}
+_DRIFT = []
+
+
+def gate(name, got):
+    if dict(got) != BASELINE[name]:
+        _DRIFT.append(f"{name}: got {dict(got)} want {BASELINE[name]}")
+    return dict(got)
+
+
 if __name__ == "__main__":
     print("=" * 78)
     print("TASK 4 -- adversarial / boundary-of-validity pass")
     print("=" * 78)
 
     print(f"\n[W0] convention A vs OLD fiber product, pointwise on 300 "
-          f"instances: {dict(w0())}")
+          f"instances: {gate('W0', w0())}")
 
     c, ex = w1()
+    gate('W1', c)
     print(f"\n[W1] UNDER-DECLARED event interface (one shared event hidden), "
           f"400 instances: {dict(c)}")
     if ex:
@@ -325,9 +393,10 @@ if __name__ == "__main__":
               f"spurious={len(g-truth)} missing={len(truth-g)}")
 
     print(f"\n[W2] LINE (truncated ledger) failures vs whether M1 & M3 is "
-          f"nonempty, 300 instances:\n     {dict(w2())}")
+          f"nonempty, 300 instances:\n     {gate('W2', w2())}")
 
     c, ex = w3()
+    gate('W3', c)
     print(f"\n[W3] NON-LOCAL goal clause straddling both interiors, "
           f"300 instances: {dict(c)}")
     if ex:
@@ -337,9 +406,10 @@ if __name__ == "__main__":
               f"spurious={len(g-truth)} missing={len(truth-g)}")
 
     print(f"\n[W4] NON-AFFINE caps B in {{1,2,3}} + multiset consumption, "
-          f"300 instances: {dict(w4())}")
+          f"300 instances: {gate('W4', w4())}")
 
     made, c, ex = w5()
+    gate('W5', c)
     print(f"\n[W5] PRODUCING events (ledger in Z^M, feasibility = "
           f"schedulability), {made} instances: {dict(c)}")
     if ex:
@@ -352,3 +422,12 @@ if __name__ == "__main__":
         for w in sorted(glued - truth, key=lambda s: (len(s), sorted(s)))[:2]:
             print(f"       SPURIOUS glued settlement {sorted(w)} "
                   f"-- net ledger OK, but NOT schedulable")
+
+    if _DRIFT:
+        print("")
+        print("GATE FAILED -- pinned outcomes drifted:")
+        for d in _DRIFT:
+            print("   " + d)
+        sys.exit(1)
+    print("")
+    print("GATE OK -- all pinned outcomes reproduced.")

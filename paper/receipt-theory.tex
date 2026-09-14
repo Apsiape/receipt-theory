@@ -261,15 +261,77 @@ produce, return, or catalytically recycle resources in ways whose
 feasibility depends on \emph{sequencing}, the ordered commutative
 monoid alone is not a complete compositional state: one must
 enrich the realization with stock-flow/schedule structure and glue
-schedules rather than net ledgers. The floor laboratory
-(\S\ref{sec:atlas-fl}) verifies that net-ledger gluing can fail
-both
-necessity and sufficiency in this regime --- in $10.0\%$ of tested
-true settlements ($762/7617$, occurring in $81/400$ instances) the
-restriction to a region
+schedules rather than net ledgers. Read on its own the net ledger is
+not even sound: two events $a \to b$ and $b \to a$ started from empty
+stock have zero net usage and admit no firing order at all. Gluing
+nevertheless never over-accepts, and
+Proposition~\ref{prop:glue-sound} says why: it composes only pairs
+that are already local settlements, and local schedulability of both
+halves is exactly what supplies the token the ledger cannot see. The
+failure is therefore one-directional, and it is upstream of any
+amalgamation rule: in
+$11.1\%$ of tested true settlements ($975/8788$, occurring in
+$83/400$ instances) the restriction to a region
 is not even a local
-settlement, so the failure is upstream of any amalgamation rule.
+settlement, so no amalgamation rule can produce it.
 \end{boundary}
+
+Both statements below are for the \emph{unit-token} regime the
+laboratory generates: each event consumes one token of one mark and
+produces at most one. There the sequencing question has an exact
+combinatorial answer, and the ledger's blind spot is visible in it.
+
+\begin{lemma}[Walk characterisation]\label{lem:walks}
+Represent the regime as a multigraph on marks: an event consuming a
+token of $m$ and producing one of $m'$ is an arc $m\to m'$, and an
+event producing nothing is an arc from $m$ to a sink. A set $w$ of
+events is schedulable from stock $s$ if and only if
+\emph{(i)} $\mathrm{out}_w(m)-\mathrm{in}_w(m)\le s(m)$ for every mark
+$m$, and \emph{(ii)} every connected component of $w$ that carries an
+arc and whose total positive excess is zero contains a mark $m$ with
+$s(m)\ge1$.
+\end{lemma}
+
+\begin{proof}
+A token traces a walk: it begins at a mark that carries it, and each
+arc fired moves it to that arc's head. A firing order is therefore
+exactly a decomposition of $w$ into walks whose starts are covered by
+$s$, and the walks may be fired one after another, because a walk
+never needs a token it did not bring with it. Within a component the
+number of walks is $\max(1,\text{excess})$. When the excess is
+positive the starts are forced to be precisely the positive excesses
+$\max(0,\mathrm{out}-\mathrm{in})$, which is \emph{(i)}; when it is
+zero the component is Eulerian, a single closed walk borrows one token
+and returns it, which is \emph{(ii)}.
+\end{proof}
+
+\begin{proposition}[Constrained gluing never over-accepts]
+\label{prop:glue-sound}
+If $w_1$ and $w_2$ are each schedulable from $s$, agree on the
+interface, and satisfy $\nu_1+\nu_2-\nu_S\le s$, then $w_1\cup w_2$ is
+schedulable from $s$.
+\end{proposition}
+
+\begin{proof}
+Condition \emph{(i)} of Lemma~\ref{lem:walks} for the union is the
+ledger hypothesis itself, since net usage is additive and the two
+selections meet exactly in the interface. For \emph{(ii)}, suppose
+some component $C$ of $w_1\cup w_2$ carries an arc but no token. That
+arc lies in $w_1$, say; the component $C_1$ of $w_1$ containing it is
+contained in $C$, so it carries no token either. Since $w_1$ is
+schedulable, \emph{(i)} gives $\mathrm{out}-\mathrm{in}\le0$
+throughout $C_1$, so $C_1$ has zero excess, and then \emph{(ii)}
+applied to $w_1$ demands a token in $C_1$, a contradiction.
+\end{proof}
+
+So the local-settlement filter, not the ledger, is what excludes the
+deadlock, and it does so for a reason that survives adversarial
+search: the laboratory found no over-acceptance in $16{,}000$
+instances across four stock and production regimes
+(\S\ref{sec:atlas-fl}, task~6), and the same task cross-checks
+Lemma~\ref{lem:walks} against exhaustive scheduling. For general
+multiset consumption the walk decomposition fails and we claim
+nothing.
 
 \begin{axiom}[A4: Constraint-aware gluing]\label{ax:a4}
 Global composition is not assumed to be an ordinary fiber product.
@@ -669,6 +731,52 @@ relaxation strictly
 undercounted on $70/300$ and, in $61$ of those, certified a finite
 value for a globally \emph{infeasible} instance.
 
+What licenses the recursion to \emph{merge} regional entries, rather
+than carry every local settlement forward, is the following. It also
+fixes the overlap correction: the shared selection is paid once.
+
+\begin{proposition}[Boundary-state sufficiency]\label{prop:boundary}
+Take two regions with mark sets $M_1,M_2$ and event sets $E_1,E_2$,
+interface $E_S=E_1\cap E_2$, cap $B=(1,\dots,1)$, region-local goal
+clauses, and cost additive over events. For a local settlement $w$ of
+a region define its \emph{boundary state}
+\[
+\beta(w)=\bigl(\,w\cap E_S,\;\{m\in M_1\cap M_2:\nu(w)(m)\ge 1\}\,\bigr),
+\]
+the interface trace together with the shared marks it consumes. Then
+local settlements of one region with the same boundary state are
+interchangeable: $w_1$ glues with $w_2$ if and only if every $w_1'$
+with $\beta(w_1')=\beta(w_1)$ does, and
+\[
+\mathrm{cost}(w_1\cup w_2)=\mathrm{cost}(w_1)+\mathrm{cost}(w_2)
+-\mathrm{cost}(w_1\cap E_S).
+\]
+Retaining one cheapest witness per boundary state therefore discards
+no feasible continuation.
+\end{proposition}
+
+\begin{proof}
+A local settlement obeys $\nu(w)(m)\le 1$ for every $m$, so every term
+of $\Agg$ is a bit. If $m$ is private to one region, the constraint
+$\nu_1(m)+\nu_2(m)-\nu_S(m)\le 1$ reduces to $\nu_1(m)\le 1$, which
+local settlement already supplies; private marks impose no
+cross-region condition, and the interior data recording them is
+therefore free to be discarded. If $m$ is shared, the constraint fails
+exactly when $\nu_1(m)=\nu_2(m)=1$ and $\nu_S(m)=0$, and $\nu_S$ is
+determined by the interface trace; so feasibility depends on $w_1$
+only through $\beta(w_1)$. Goals are region-local and are discharged
+inside each local settlement, so they add no coupling. Finally
+$w_1\cap w_2=w_1\cap E_S$, since an event outside $E_S$ lies in one
+region only, and cost is additive over events; subtracting
+$\mathrm{cost}(w_1\cap E_S)$ charges the shared selection once.
+\end{proof}
+
+The hypotheses are exactly the ones that can fail: a non-unit cap, a
+goal clause straddling both interiors
+(Boundary~\ref{bd:four}(2)), or a mark that is private in the
+declaration but shared in fact, each breaks the reduction to $\beta$
+and with it the merge.
+
 Budget-aware regional Bellman is exact \emph{only when} the global
 objective itself is region-decomposable once interface state and
 the full resource ledger are supplied; a clause or goal straddling
@@ -1040,6 +1148,17 @@ the dual normalization). The complexness-networks model system is
 independently published with its own machine-verified cores
 \cite{alpha1,alpha2}.
 
+\section*{Acknowledgements}
+
+Nidhal Mghirbi reviewed the v1.0.1 release and found that the
+laboratory's schedulability test decided the existence of a firing
+order by greedy maximal firing, which is incomplete once events
+consume. The correction, the statistics that moved with it, the
+three-owner fixture for the nerve's triple-intersection term, and the
+pinned-output gate that would have caught the defect are all due to
+that review; Proposition~\ref{prop:glue-sound} is the answer to the
+question it raised.
+
 \appendix
 
 \section{Permanently retired formulations}\label{app:retired}
@@ -1065,7 +1184,12 @@ without the success/failure flag. Closure-trichotomy claims that
 silently change the admissible domain. Static net-ledger A3/A4
 composition for resource-producing/returning events when
 sequencing changes
-feasibility. Regional Q-FIN factorization for canonical clutters
+feasibility. Greedy maximal firing as a decision procedure for
+schedulability once events consume: firing an enabled event can
+disable another, so the verdict depends on the order in which events
+are scanned, and the producing-event statistics computed with it
+before v1.0.2 are superseded. Regional Q-FIN factorization for
+canonical clutters
 with genuinely non-local goal clauses. Q-LEV convergence from the
 multiscale recursion without monotonicity of $T$ under region
 inclusion. H5 semigroup claims for arbitrary extensive global

@@ -1,0 +1,46 @@
+==============================================================================
+TASK 3 -- Q-COST budget Bellman
+==============================================================================
+
+[canonical 5-vs-0 instance]
+  marks: m0 shared (one-use), p1 private to R1, p2 private to R2
+  R1: a1(cost0, uses m0), b1(cost5, uses p1); goal = fire >=1 of {a1,b1}
+  R2: a2(cost0, uses m0), b2(cost5, uses p2); goal = fire >=1 of {a2,b2}
+  shared events E_S = {} (empty interface)
+  ground-truth settlements: [[0, 3], [1, 2], [1, 3], [0, 1, 3], [1, 2, 3]]   (event ids: 0=a1 1=b1 2=a2 3=b2)
+  V_true            = 5
+  V_budget (Bellman with residual-budget state) = 5
+  V_blind  (Bellman with interface state only)  = 0
+  Gamma_budget = V_true - V_blind = 5
+
+[scaling family: k independent copies of the gadget]
+  k=1: marks= 3 events= 4  V_true=  5  V_budget=  5  V_blind=  0  Gamma=  5
+  k=2: marks= 6 events= 8  V_true= 10  V_budget= 10  V_blind=  0  Gamma= 10
+  k=3: marks= 9 events=12  V_true= 15  V_budget= 15  V_blind=  0  Gamma= 15
+  k=4: marks=12 events=16  V_true= 20  V_budget= 20  V_blind=  0  Gamma= 20
+  k=5: marks=15 events=20  V_true= 25  V_budget= 25  V_blind=  0  Gamma= 25
+  k=6: marks=18 events=24  V_true= 30  V_budget= 30  V_blind=  0  Gamma= 30
+
+[random cost instances: 300 instances, 2 regions, clutter goals]
+  V_budget == V_true : ok=300  FAIL=0
+  V_blind  == V_true : ok=230
+  V_blind  <  V_true (strict undercount) : 70   of which infeasible-but-blind-says-finite: 61
+  V_blind  >  V_true : 0
+  Gamma_budget (finite cases, n=9): mean=5.22 median=5 max=8
+    histogram: [(2, 1), (4, 1), (5, 4), (6, 1), (7, 1), (8, 1)]
+    Gamma / (total cost mass of instance): mean=0.261 max=0.357
+
+  --- largest random undercount witness ---
+    e0: consumes [4] cost=0 regions=[1]
+    e1: consumes [3] cost=8 regions=[1]
+    e2: consumes [4] cost=0 regions=[0, 1]
+    e3: consumes [1] cost=3 regions=[0, 1]
+    e4: consumes [4] cost=3 regions=[0]
+    e5: consumes [1, 3, 4] cost=0 regions=[0, 1]
+    e6: consumes [0, 1, 3] cost=9 regions=[0]
+    e7: consumes [1, 2] cost=0 regions=[1]
+    e8: consumes [1, 3, 4] cost=0 regions=[0, 1]
+    e9: consumes [0, 4, 5] cost=0 regions=[0]
+    R1: marks=[0, 1, 3, 4, 5] goal=[[8, 9], [6, 8, 9], [3, 5, 8]]
+    R2: marks=[1, 2, 3, 4] goal=[[0, 1], [3, 5, 7], [0, 1]]
+    V_true=11 V_blind=3 Gamma=8

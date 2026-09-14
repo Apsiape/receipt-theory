@@ -1,0 +1,20 @@
+==============================================================================
+TASK 4 -- adversarial / boundary-of-validity pass
+==============================================================================
+
+[W0] convention A vs OLD fiber product, pointwise on 300 instances: {'same': 300}
+
+[W1] UNDER-DECLARED event interface (one shared event hidden), 400 instances: {'ok': 385, 'FAIL': 15, 'spurious': 0, 'missing': 15}
+     example: hidden shared event e5; |truth|=1 |glued|=0 spurious=0 missing=1
+
+[W2] LINE (truncated ledger) failures vs whether M1 & M3 is nonempty, 300 instances:
+     {'touch=False_ok': 191, 'touch=True_ok': 81, 'touch=True_FAIL': 28}
+
+[W3] NON-LOCAL goal clause straddling both interiors, 300 instances: {'ok': 200, 'FAIL': 100}
+     example: straddling clause [1, 3]; |truth|=1 |glued|=2 spurious=1 missing=0
+
+[W4] NON-AFFINE caps B in {1,2,3} + multiset consumption, 300 instances: {'ok': 300}
+
+[W5] PRODUCING events (ledger in Z^M, feasibility = schedulability), 400 instances: {'ok': 317, 'FAIL': 83, 'missing': 83}
+
+GATE OK -- all pinned outcomes reproduced.
