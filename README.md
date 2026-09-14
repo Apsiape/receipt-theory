@@ -111,7 +111,7 @@ python item4.py       # dual normalization, 200k trials
 
 ## Citation
 
-See `CITATION.cff`. Archived at Zenodo: doi:10.5281/zenodo.21911510 (concept, resolves to latest); this version (v1.0.1): doi:10.5281/zenodo.21911736.
+See `CITATION.cff`. Archived at Zenodo: doi:10.5281/zenodo.21911510 (concept, resolves to latest). Version DOIs: v1.0.1 doi:10.5281/zenodo.21911736; v1.0.2 pending deposit. Cite the concept DOI unless you need to pin a version — v1.0.1 carries the superseded producing-event statistics recorded in the changelog below.
 
 ## License
 

@@ -6,9 +6,11 @@ authors:
     given-names: Seth
     orcid: "https://orcid.org/0009-0007-4708-3252"
     email: apsiape@gmail.com
-version: 1.0.1
-date-released: 2026-08-12
-doi: 10.5281/zenodo.21911736
+version: 1.0.2
+date-released: 2026-09-13
+# Concept DOI: always resolves to the latest version.  The v1.0.2
+# version DOI is filled in here once the deposit is minted.
+doi: 10.5281/zenodo.21911510
 license: CC-BY-4.0
 repository-code: "https://github.com/Apsiape/receipt-theory"
 abstract: >-
